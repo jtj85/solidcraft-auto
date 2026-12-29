@@ -16,6 +16,7 @@ These are SolidCraft's own tools. SolidCraft opens by itself with your first too
 5. Read what comes back after each stage. If a step was undone and names a suggestion, follow it. Never send the same failing call again.
 6. `measure` every size that the person gave you.
 7. Export STEP, and STL or 3MF for printing, into the person's Downloads folder with `file.export`. Tell them the full path.
+8. Show it in Open Maker: if you have a tool `bring_part`, give it the STEP file's full path, then call `draw` with a program whose `build(p)` returns `brought("the name it gave")`, or a dict of several such parts. Without that tool, skip this step.
 
 Lengths are millimetres and angles are degrees.
 
