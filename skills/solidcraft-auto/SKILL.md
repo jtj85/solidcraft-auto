@@ -5,11 +5,30 @@ description: SolidCraft, opened by itself. Use it when the person asks for Solid
 
 # SolidCraft, opened by itself
 
-These are SolidCraft's own MCP tools. This plugin only adds one thing: when SolidCraft is closed, it opens it and waits, so that the person watches the part appear in its window.
+These are SolidCraft's own tools. SolidCraft opens by itself with your first tool call, and the person watches the part appear: wait up to a minute and a half before you call that a failure. It stays open afterwards, and the person closes it.
 
-- The first tool call can take up to a minute and a half, because SolidCraft has to start. Do not call it a failure before that.
-- Call `skill_reference` before your first command, and `inspect_design` before you change anything.
-- If a tool says that the person cannot see this session, tell them to tick **Let AI agents connect** in SolidCraft's Preferences, under Assistant, and go on.
-- Lengths are millimetres and angles are degrees.
-- SolidCraft does not see the design that is open in Open Maker. Save it as STEP first, and open that file.
-- SolidCraft stays open afterwards. The person closes it.
+## Order of work
+
+1. `inspect_design` first. If something is in it that you didn't make, ask before you change it.
+2. For a command that you don't know, `find_commands` with two or three words. For its exact form, `skill_reference`: load the one guide that you need, once.
+3. Plan the origin and the order: base solid, added parts, cuts and holes, patterns and mirrors, fillets and chamfers last.
+4. Send the steps of one feature together in one `batch`.
+5. Read what comes back after each stage. If a step was undone and names a suggestion, follow it. Never send the same failing call again.
+6. `measure` every size that the person gave you.
+7. Export STEP, and STL or 3MF for printing, into the person's Downloads folder with `file.export`. Tell them the full path.
+
+Lengths are millimetres and angles are degrees.
+
+## Few tokens
+
+- Tool answers are compact here. Ask for details only of the body or the sketch that you work on.
+- One `screenshot`, when the part is done. The person sees the window anyway.
+- Stay out of `conjure_mode`, which adds a picture to every step. Use it only to build from a drawing or to change a STEP file.
+- Don't call `inspect_design` again after a step that already told you what changed.
+
+## When it fails
+
+- A tool says that the person cannot see this session: go on, and tell them once to tick **Let AI agents connect** in SolidCraft's Preferences, under Assistant.
+- `pending` shows what is still running. Wait for it. Don't start it again.
+
+SolidCraft does not see the design that is open in Open Maker. Save that as STEP first, and open the file.

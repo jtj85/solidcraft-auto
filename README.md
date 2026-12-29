@@ -24,6 +24,7 @@ SolidCraft stays open when the AI is done.
 | `SOLIDCRAFT_EXE` | The SolidCraft program to open | Found by itself |
 | `SOLIDCRAFT_CONTROL_PORT` | The port of the control channel | `27878` |
 | `SOLIDCRAFT_AUTO_WAIT_MS` | How long to wait for SolidCraft | `90000` |
+| `SOLIDCRAFT_MCP_COMPACT` | `0` gives long tool answers. Compact, to save tokens | `1` |
 
 ## Safety
 

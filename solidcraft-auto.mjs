@@ -103,7 +103,7 @@ if (!uvx) {
 }
 
 const whenReady = ready();
-const bridge = spawn(uvx, BRIDGE, { stdio: ["pipe", "inherit", "inherit"], env: { ...process.env, SOLIDCRAFT_NO_DOWNLOAD: "1" } });
+const bridge = spawn(uvx, BRIDGE, { stdio: ["pipe", "inherit", "inherit"], env: { SOLIDCRAFT_MCP_COMPACT: "1", ...process.env, SOLIDCRAFT_NO_DOWNLOAD: "1" } /* compact answers save an AI tokens; SOLIDCRAFT_MCP_COMPACT=0 gives the long ones */ });
 bridge.on("error", (error) => { say(`SolidCraft's MCP server could not be started: ${error.message}`); process.exit(1); });
 bridge.on("exit", (code) => process.exit(code ?? 0));
 bridge.stdin.on("error", () => {});
