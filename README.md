@@ -11,7 +11,7 @@ A plugin for [Open Maker](https://github.com/afterlight-engineering/open-maker) 
 
 ## How it works
 
-`solidcraft-auto.mjs` is a small MCP server with no dependencies. When it starts, it looks whether SolidCraft's control channel answers on `127.0.0.1:27878`. If not, it opens SolidCraft and waits up to a minute and a half. Meanwhile it starts SolidCraft's own MCP server (`uvx solidcraft==0.74.0 mcp`) and hands every message on unchanged. Only tool calls wait until the app answers.
+`solidcraft-auto.mjs` is a small MCP server with no dependencies. With the first tool call, and not before, it looks whether SolidCraft's control channel answers on `127.0.0.1:27878`. If not, it opens SolidCraft and waits up to a minute and a half. From its start it runs SolidCraft's own MCP server (`uvx solidcraft==0.74.0 mcp`) and hands every message on unchanged. Only tool calls wait until the app answers.
 
 If SolidCraft can't be opened, the work goes on without a window, as it does without this plugin.
 

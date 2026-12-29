@@ -102,7 +102,9 @@ if (!uvx) {
   process.exit(1);
 }
 
-const whenReady = ready();
+// The program is opened with the first tool call, and not before: an AI client starts every server it knows, also when it never uses it.
+let whenReady = null;
+const opened = () => (whenReady ??= ready());
 const bridge = spawn(uvx, BRIDGE, { stdio: ["pipe", "inherit", "inherit"], env: { SOLIDCRAFT_MCP_COMPACT: "1", ...process.env, SOLIDCRAFT_NO_DOWNLOAD: "1" } /* compact answers save an AI tokens; SOLIDCRAFT_MCP_COMPACT=0 gives the long ones */ });
 bridge.on("error", (error) => { say(`SolidCraft's MCP server could not be started: ${error.message}`); process.exit(1); });
 bridge.on("exit", (code) => process.exit(code ?? 0));
@@ -119,7 +121,7 @@ process.stdin.on("data", (piece) => {
     rest = rest.slice(end + 1);
     const waits = message.includes('"tools/call"');
     line = line.then(async () => {
-      if (waits) await whenReady;
+      if (waits) await opened();
       bridge.stdin.write(message);
     });
   }
