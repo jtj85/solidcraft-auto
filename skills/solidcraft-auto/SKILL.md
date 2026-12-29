@@ -1,6 +1,6 @@
 ---
 name: solidcraft-auto
-description: SolidCraft, opened by itself. Use only when the person asks for SolidCraft. The first tool call may take a minute while SolidCraft starts.
+description: SolidCraft, opened by itself. Use it when the person asks for SolidCraft, or wants to watch the part being built in a window. The first tool call may take a minute while SolidCraft starts.
 ---
 
 # SolidCraft, opened by itself

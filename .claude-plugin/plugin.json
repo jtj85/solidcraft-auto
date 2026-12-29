@@ -1,6 +1,6 @@
 {
   "name": "solidcraft-auto",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Opens SolidCraft by itself when the AI needs it, so you watch the part appear.",
   "license": "MIT"
 }

@@ -1,3 +1,5 @@
+<img src="icon.svg" width="96" alt="">
+
 # solidcraft-auto
 
 A plugin for [Open Maker](https://github.com/afterlight-engineering/open-maker) and other MCP clients. It opens [SolidCraft](https://solidcraft.io) by itself when your AI needs it, so you watch the part appear instead of getting it from a hidden session.
